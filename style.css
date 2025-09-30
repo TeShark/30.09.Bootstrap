@@ -1,0 +1,109 @@
+/* 
+==========================================================================
+   CONFIGURAÇÕES GLOBAIS E VARIÁVEIS
+   ========================================================================== */
+
+:root {
+  /* Paleta de Cores */
+  --cor-primaria: #2c3e50;      /* Azul escuro para header/footer */
+  --cor-fundo: #999;         /* Cinza claro para o fundo da página */
+  --cor-superficie: #fff;   /* Branco para o card principal */
+  --cor-texto-principal: #333;  /* Cinza escuro para textos */
+  --cor-texto-claro: #fff;   /* Branco para textos sobre fundos escuros */
+
+  /* Tipografia */
+  --fonte-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  /* Outras Propriedades */
+  --raio-borda: 8px;
+  --sombra-card: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Reset básico e configuração do box-sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--fonte-principal);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto-principal);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   ESTRUTURA PRINCIPAL (LAYOUT)
+   ========================================================================== */
+
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20 0px;
+  background-color: var(--cor-superficie);
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-card);
+}
+
+/* ==========================================================================
+   COMPONENTES (CABEÇALHO, RODAPÉ, SEÇÕES)
+   ========================================================================== */
+
+/* Estilizando o cabeçalho e rodapé de forma conjunta */
+header, footer {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+  text-align: center;
+  padding: 0px 0;
+}
+
+section {
+    margin-bottom: 20px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9em;
+  margin-top: 30px;
+  /* Se o footer fosse fora do container, removeríamos o border-radius */
+  border-radius: 0 0 var(--raio-borda) var(--raio-borda);
+}
+
+/* Estilizando as seções internas */
+.sobre-mim, .interesses {
+  margin-bottom: 30px;
+}
+
+/* Remove a margem da última seção para um espaçamento mais consistente */
+section:last-of-type {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================================
+   ELEMENTOS ESPECÍFICOS
+   ========================================================================== */
+
+.foto-perfil {
+  display: block;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%; /* Transforma a imagem em um círculo */
+  margin: 0 auto 20px; /* Centraliza a imagem */
+  object-fit: cover; /* Garante que a imagem não fique distorcida */
+}
+
+.interesses ul {
+  list-style-type: square;
+  padding-left: 20px;
+}
+
+.interesses li {
+  margin-bottom: 8px; /* Adiciona um pequeno espaçamento entre os itens */
+}
